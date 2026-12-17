@@ -25,7 +25,7 @@ def spins(N):
 def ising_phases(N, h, last=0.0):
     """Diagonal of exp(-i H_I) on N qubits; `last` adds an extra field on the last qubit."""
     s = spins(N)
-    fields = np.full(N, h)
+    fields = np.full(N, h, dtype=float)
     fields[0] += BOUNDARY
     fields[-1] += BOUNDARY + last
     return np.exp(-1j * (J * np.sum(s[:, :-1] * s[:, 1:], axis=1) + s @ fields))
